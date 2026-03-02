@@ -15,15 +15,15 @@ Official website for Dia
    pip3 install --user -r requirements.txt
    ```
 4. Go to Web tab → Add a new web app → Manual configuration → Python 3.10
-5. Set source code: `/home/Diaaa/New-Dia`
+5. Set source code: `/home/Diaax/New-Dia`
 6. Edit WSGI file, replace all content with:
    ```python
    import sys
-   path = '/home/Diaaa/New-Dia'
+   path = '/home/Diaax/New-Dia'
    if path not in sys.path:
        sys.path.append(path)
    
    from wsgi import app as application
    ```
 7. Reload web app
-8. Visit: Diaaa.pythonanywhere.com
+8. Visit: Diaax.pythonanywhere.com
