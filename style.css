@@ -1,0 +1,610 @@
+:root {
+    --bg-color: #0B0811;
+    --text-primary: #ffffff;
+    --text-secondary: #a89fbf;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --gold-dark: #aa8620;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(212, 175, 55, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background animated glow effects */
+.background-effects {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+.glow-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #5b1e60, transparent);
+    top: -150px;
+    left: -150px;
+}
+
+.glow-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #8a6a28, transparent);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.glow-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #4a1c40, transparent);
+    top: 40%;
+    left: 40%;
+    animation-delay: -10s;
+}
+
+@keyframes drift {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+
+    100% {
+        transform: scale(1.1) translate(60px, 40px);
+    }
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 50px 20px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header Section */
+.header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 15px rgba(212, 175, 55, 0.3);
+    margin-bottom: 12px;
+}
+
+.tagline {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 120px;
+    /* Increased to allow room for the floating badge */
+}
+
+/* Social Icons (Redirects) */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--gold);
+    font-size: 1.4rem;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.icon-link:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--gold-light);
+    color: var(--text-primary);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.25);
+}
+
+/* Icon specific hover effects */
+.insta-icon:hover {
+    color: #ffffff;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-color: transparent;
+}
+
+.telegram-icon:hover {
+    color: #ffffff;
+    background: #0088cc;
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3);
+}
+
+/* Telegram Session Badge */
+.telegram-wrapper {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.telegram-badge {
+    position: absolute;
+    bottom: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #ffd700;
+    /* Bold Yellow */
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 215, 0, 0.8);
+    white-space: nowrap;
+    pointer-events: none;
+    animation: bounceDown 1.5s infinite ease-in-out;
+}
+
+.telegram-badge span {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(11, 8, 17, 0.9);
+    /* Dark background so it blocks out anything behind it completely */
+    border: 1px solid var(--gold);
+}
+
+.telegram-badge i {
+    font-size: 1.5rem;
+    margin-top: 4px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes bounceDown {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.twitter-icon:hover {
+    color: #ffffff;
+    background: #000000;
+    border-color: #333333;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.facebook-icon:hover {
+    color: #ffffff;
+    background: #1877F2;
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(24, 119, 242, 0.3);
+}
+
+/* Zig Zag Layout */
+.zig-zag-gallery {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    padding-bottom: 50px;
+}
+
+.zig-zag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    padding: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.zig-zag-row:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.4);
+}
+
+.zig-zag-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.zig-zag-img {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.zig-zag-img img {
+    width: 100%;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.zig-zag-row:hover .zig-zag-img img {
+    transform: scale(1.05);
+}
+
+.zig-zag-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.zig-zag-content h3 {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.zig-zag-content p {
+    color: #e0dced;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Scroll Animation Classes */
+.scroll-animate {
+    opacity: 0;
+    transition: opacity 0.4s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.scroll-animate .zig-zag-img {
+    opacity: 0;
+    transform: translateX(-150px);
+    transition: opacity 0.9s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.scroll-animate .zig-zag-content {
+    opacity: 0;
+    transform: translateX(150px);
+    transition: opacity 0.9s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition-delay: 0.1s;
+    /* Content follows image slightly */
+}
+
+/* Reverse rows slide in from the opposite directions */
+.scroll-animate.reverse .zig-zag-img {
+    transform: translateX(150px);
+}
+
+.scroll-animate.reverse .zig-zag-content {
+    transform: translateX(-150px);
+}
+
+/* Base show state */
+.scroll-animate.show {
+    opacity: 1;
+}
+
+/* Activated translation state */
+.scroll-animate.show .zig-zag-img,
+.scroll-animate.show .zig-zag-content {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .name {
+        font-size: 2.5rem;
+    }
+
+    .tagline {
+        margin-bottom: 90px;
+        font-size: 0.8rem;
+    }
+
+    .telegram-badge {
+        bottom: 85px;
+        font-size: 0.70rem;
+    }
+
+    .telegram-badge span {
+        padding: 4px 8px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .zig-zag-row,
+    .zig-zag-row.reverse {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .zig-zag-content {
+        padding: 10px 0 0 0;
+    }
+
+    /* Change horizontal animation to gentle vertical slide on mobile to prevent overflow/squishing */
+    .scroll-animate .zig-zag-img,
+    .scroll-animate .zig-zag-content,
+    .scroll-animate.reverse .zig-zag-img,
+    .scroll-animate.reverse .zig-zag-content {
+        transform: translateY(50px);
+    }
+
+    .scroll-animate.show .zig-zag-img,
+    .scroll-animate.show .zig-zag-content {
+        transform: translateY(0);
+    }
+
+    .cartoon-container {
+        width: 90px;
+        height: 70px;
+    }
+}
+
+/* Animated Cartoon Walking Path */
+.cartoon-container {
+    position: fixed;
+    width: 130px;
+    height: 100px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: walkPerimeter 35s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+.walking-mistress-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* SVG Animation Mechanics */
+.m-leg-1 {
+    animation: mWalk1 1.2s infinite ease-in-out;
+    transform-origin: 60px 110px;
+}
+
+.m-leg-2 {
+    animation: mWalk2 1.2s infinite ease-in-out;
+    transform-origin: 60px 110px;
+}
+
+.sub-arm-1 {
+    animation: subCrawl 0.6s infinite alternate ease-in-out;
+    transform-origin: 145px 122px;
+}
+
+.sub-arm-2 {
+    animation: subCrawl 0.6s infinite alternate-reverse ease-in-out;
+    transform-origin: 145px 122px;
+}
+
+.sub-leg-1 {
+    animation: subCrawl 0.6s infinite alternate-reverse ease-in-out;
+    transform-origin: 125px 125px;
+}
+
+.sub-leg-2 {
+    animation: subCrawl 0.6s infinite alternate ease-in-out;
+    transform-origin: 125px 125px;
+}
+
+.leash {
+    animation: leashSlack 1.2s infinite ease-in-out;
+}
+
+@keyframes mWalk1 {
+    0% {
+        transform: rotate(-15deg);
+    }
+
+    50% {
+        transform: rotate(15deg);
+    }
+
+    100% {
+        transform: rotate(-15deg);
+    }
+}
+
+@keyframes mWalk2 {
+    0% {
+        transform: rotate(15deg);
+    }
+
+    50% {
+        transform: rotate(-15deg);
+    }
+
+    100% {
+        transform: rotate(15deg);
+    }
+}
+
+@keyframes subCrawl {
+    0% {
+        transform: rotate(-20deg);
+    }
+
+    100% {
+        transform: rotate(20deg);
+    }
+}
+
+/* Glitter Effect */
+#glitter-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+    mix-blend-mode: screen;
+}
+
+.glitter-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background-color: var(--gold-light);
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 5px 2px var(--gold);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: translateY(-10px) scale(1.5);
+        box-shadow: 0 0 10px 4px var(--gold-light);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.5);
+    }
+}
+
+@keyframes leashSlack {
+    0% {
+        d: path('M 85 60 Q 110 80 145 125');
+    }
+
+    50% {
+        d: path('M 85 60 Q 110 110 145 125');
+    }
+
+    100% {
+        d: path('M 85 60 Q 110 80 145 125');
+    }
+}
+
+@keyframes walkPerimeter {
+    0% {
+        top: 5px;
+        left: 5px;
+        transform: rotate(0deg) scaleX(1);
+    }
+
+    24% {
+        top: 5px;
+        left: calc(100% - 140px);
+        transform: rotate(0deg) scaleX(1);
+    }
+
+    25% {
+        top: 5px;
+        left: calc(100% - 140px);
+        transform: rotate(90deg) scaleX(1);
+    }
+
+    49% {
+        top: calc(100% - 110px);
+        left: calc(100% - 140px);
+        transform: rotate(90deg) scaleX(1);
+    }
+
+    50% {
+        top: calc(100% - 110px);
+        left: calc(100% - 140px);
+        transform: rotate(0deg) scaleX(-1);
+    }
+
+    74% {
+        top: calc(100% - 110px);
+        left: 5px;
+        transform: rotate(0deg) scaleX(-1);
+    }
+
+    75% {
+        top: calc(100% - 110px);
+        left: 5px;
+        transform: rotate(-90deg) scaleX(1);
+    }
+
+    99% {
+        top: 5px;
+        left: 5px;
+        transform: rotate(-90deg) scaleX(1);
+    }
+
+    100% {
+        top: 5px;
+        left: 5px;
+        transform: rotate(0deg) scaleX(1);
+    }
+}
